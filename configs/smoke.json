@@ -1,0 +1,16 @@
+{
+  "seed": 485,
+  "finding": "Cardiomegaly",
+  "image_root": "data/raw/images",
+  "split_csv": "data/processed/smoke_splits.csv",
+  "image_size": 64,
+  "batch_size": 16,
+  "num_workers": 0,
+  "epochs": 1,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "optimizer": "adam",
+  "momentum": 0.9,
+  "device": "cpu",
+  "output_dir": "outputs/smoke"
+}
