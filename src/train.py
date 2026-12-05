@@ -8,6 +8,9 @@ import random
 import time
 from pathlib import Path
 
+import matplotlib
+
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -138,6 +141,13 @@ def train_run(config: dict, run_dir: str | Path, overrides: dict | None = None) 
             best_threshold = threshold
             best_state = {key: value.detach().cpu().clone() for key, value in model.state_dict().items()}
         rows.append({"epoch": epoch, "train_loss": train_loss / len(train_set), "val_loss": val_loss, "threshold": threshold, "selection_score": selection_score, "is_best": is_best, **{f"val_{key}": value for key, value in metrics.items()}})
+        print(
+            f"Epoch {epoch}/{int(settings['epochs'])}: "
+            f"train_loss={train_loss / len(train_set):.4f}, "
+            f"val_auprc={metrics['auprc']:.4f}, "
+            f"val_auroc={metrics['auroc']:.4f}",
+            flush=True,
+        )
 
     elapsed = time.perf_counter() - start
     if best_state is None:
