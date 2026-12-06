@@ -1,0 +1,2 @@
+epoch,train_loss,val_loss,threshold,selection_score,is_best,val_auroc,val_auprc,val_f1,val_sensitivity,val_specificity
+1,1.339417406515269,1.0892374425806024,0.05,0.05263157894736842,True,0.7032967032967034,0.05263157894736842,0.042105263157894736,1.0,0.0

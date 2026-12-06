@@ -1,6 +1,3 @@
 __pycache__/
 bioe485/
-data/raw/
-data/processed/
-results/
 .matplotlib_cache/

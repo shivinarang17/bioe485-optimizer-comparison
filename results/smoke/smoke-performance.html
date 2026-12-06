@@ -1,0 +1,62 @@
+<div id="bioe485-smoke-performance">
+  <style>
+    #bioe485-smoke-performance { color: var(--foreground); font-family: var(--font-family-sans, system-ui, sans-serif); }
+    #bioe485-smoke-performance .controls { display:flex; gap:1rem; align-items:center; flex-wrap:wrap; margin-bottom:1rem; }
+    #bioe485-smoke-performance label { color:var(--muted-foreground); }
+    #bioe485-smoke-performance select { color:var(--foreground); background:var(--card); border:1px solid var(--border); padding:.35rem .5rem; border-radius:.35rem; }
+    #bioe485-smoke-performance #chart { min-height:420px; }
+    #bioe485-smoke-performance table { width:100%; border-collapse:collapse; font-size:.85rem; }
+    #bioe485-smoke-performance th, #bioe485-smoke-performance td { padding:.4rem .5rem; border-bottom:1px solid var(--border); text-align:right; }
+    #bioe485-smoke-performance th:first-child, #bioe485-smoke-performance td:first-child { text-align:left; }
+    #bioe485-smoke-performance .note { color:var(--muted-foreground); font-size:.85rem; }
+  </style>
+  <div class="controls">
+    <label for="bioe485-metric">Metric</label>
+    <select id="bioe485-metric">
+      <option value="val_auroc">Validation AUROC</option>
+      <option value="val_auprc">Validation AUPRC</option>
+      <option value="test_auroc">Test AUROC</option>
+      <option value="test_auprc">Test AUPRC</option>
+      <option value="runtime_seconds">Mean runtime (seconds)</option>
+    </select>
+  </div>
+  <div id="chart" role="img" aria-label="Smoke experiment performance by optimizer, learning rate, and class weighting"></div>
+  <p class="note">Bars are means across seeds 485 and 486. Hover over a bar for the exact value.</p>
+  <table aria-label="Mean smoke experiment metrics">
+    <thead><tr><th>Condition</th><th>Val AUROC</th><th>Val AUPRC</th><th>Test AUROC</th><th>Test AUPRC</th><th>Runtime (s)</th></tr></thead>
+    <tbody id="table-body"></tbody>
+  </table>
+  <script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
+  <script>
+    (() => {
+      const root = document.getElementById('bioe485-smoke-performance');
+      const metricSelect = root.querySelector('#bioe485-metric');
+      const chart = root.querySelector('#chart');
+      const tableBody = root.querySelector('#table-body');
+      const seriesColor = getComputedStyle(root).color;
+      const rows = [
+        {condition:'adam | lr=0.001 | unweighted',val_auroc:0.6401,val_auprc:0.0465,test_auroc:0.8841,test_auprc:0.1250,runtime_seconds:3.2705},
+        {condition:'adam | lr=0.001 | weighted',val_auroc:0.5440,val_auprc:0.0380,test_auroc:0.1812,test_auprc:0.0174,runtime_seconds:3.7533},
+        {condition:'adam | lr=0.01 | unweighted',val_auroc:0.5522,val_auprc:0.0374,test_auroc:0.9130,test_auprc:0.1458,runtime_seconds:4.1273},
+        {condition:'adam | lr=0.01 | weighted',val_auroc:0.6868,val_auprc:0.0493,test_auroc:0.8333,test_auprc:0.5208,runtime_seconds:3.7191},
+        {condition:'momentum | lr=0.001 | unweighted',val_auroc:0.5714,val_auprc:0.0401,test_auroc:0.7971,test_auprc:0.0679,runtime_seconds:3.5784},
+        {condition:'momentum | lr=0.001 | weighted',val_auroc:0.5879,val_auprc:0.0425,test_auroc:0.5000,test_auprc:0.0283,runtime_seconds:3.8055},
+        {condition:'momentum | lr=0.01 | unweighted',val_auroc:0.5687,val_auprc:0.0390,test_auroc:0.8986,test_auprc:0.1270,runtime_seconds:3.5059},
+        {condition:'momentum | lr=0.01 | weighted',val_auroc:0.5192,val_auprc:0.0358,test_auroc:0.1014,test_auprc:0.0159,runtime_seconds:3.2838},
+        {condition:'sgd | lr=0.001 | unweighted',val_auroc:0.5797,val_auprc:0.0409,test_auroc:0.5942,test_auprc:0.0345,runtime_seconds:3.7164},
+        {condition:'sgd | lr=0.001 | weighted',val_auroc:0.5852,val_auprc:0.0424,test_auroc:0.5435,test_auprc:0.0310,runtime_seconds:3.4531},
+        {condition:'sgd | lr=0.01 | unweighted',val_auroc:0.5549,val_auprc:0.0377,test_auroc:0.8261,test_auprc:0.0774,runtime_seconds:3.3839},
+        {condition:'sgd | lr=0.01 | weighted',val_auroc:0.5852,val_auprc:0.0419,test_auroc:0.4710,test_auprc:0.0269,runtime_seconds:3.5891}
+      ];
+      const labels = {val_auroc:'Validation AUROC',val_auprc:'Validation AUPRC',test_auroc:'Test AUROC',test_auprc:'Test AUPRC',runtime_seconds:'Mean runtime (seconds)'};
+      function render() {
+        const metric = metricSelect.value;
+        const values = rows.map(row => row[metric]);
+        Plotly.react(chart, [{x: rows.map(row => row.condition), y: values, type:'bar', marker:{color:seriesColor}, hovertemplate:'%{x}<br>%{y:.3f}<extra></extra>'}], {title:labels[metric], yaxis:{title:labels[metric], range:metric === 'runtime_seconds' ? undefined : [0,1]}, margin:{l:60,r:20,t:50,b:150}, paper_bgcolor:'transparent', plot_bgcolor:'transparent', font:{color:seriesColor}, showlegend:false});
+      }
+      rows.forEach(row => { const cells = [row.condition,row.val_auroc,row.val_auprc,row.test_auroc,row.test_auprc,row.runtime_seconds]; const tr=document.createElement('tr'); cells.forEach((value,index)=>{const td=document.createElement('td'); td.textContent=index===0?value:Number(value).toFixed(3); tr.appendChild(td);}); tableBody.appendChild(tr); });
+      metricSelect.addEventListener('change', render);
+      render();
+    })();
+  </script>
+</div>

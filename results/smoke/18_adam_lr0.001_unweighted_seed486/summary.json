@@ -1,0 +1,21 @@
+{
+  "optimizer": "adam",
+  "learning_rate": 0.001,
+  "class_weighted": false,
+  "seed": 486,
+  "epochs": 1,
+  "best_epoch": 1,
+  "selection_metric": "val_auprc",
+  "runtime_seconds": 3.3575947920326144,
+  "best_train_loss": 0.3878587139156623,
+  "best_val_loss": 0.104898714210077,
+  "val_auroc": 0.6098901098901099,
+  "val_auprc": 0.04563492063492063,
+  "test_loss": 0.06312177862439837,
+  "test_auroc": 0.927536231884058,
+  "test_auprc": 0.16666666666666666,
+  "test_f1": 0.0,
+  "test_sensitivity": 0.0,
+  "test_specificity": 0.9565217391304348,
+  "threshold": 0.05
+}

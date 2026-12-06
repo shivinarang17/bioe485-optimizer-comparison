@@ -1,0 +1,21 @@
+{
+  "base_config": "configs/smoke.json",
+  "results_dir": "results/smoke",
+  "optimizers": [
+    "sgd",
+    "momentum",
+    "adam"
+  ],
+  "learning_rates": [
+    0.001,
+    0.01
+  ],
+  "class_weighted": [
+    false,
+    true
+  ],
+  "seeds": [
+    485,
+    486
+  ]
+}
