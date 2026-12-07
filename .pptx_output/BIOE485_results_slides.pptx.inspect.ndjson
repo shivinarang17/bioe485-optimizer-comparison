@@ -1,0 +1,23 @@
+{"kind":"deck","id":"pr/r7w4r3","name":"Deck"}
+{"kind":"layout","layoutId":"0fa1c820-5d29-45b1-a883-9a78270826f4","name":"Master","type":"master"}
+{"kind":"layout","layoutId":"db9411c7-ac24-4fb4-8b95-fe1998c3cef8","name":"Title Slide","type":"title"}
+{"kind":"slide","id":"sl/9fpzvh","slide":1,"title":"Results: Optimization and Convergence","textShapes":5}
+{"kind":"shape","id":"sh/vyx4fipg","slide":1,"bbox":[0,0,1280,112]}
+{"kind":"textbox","id":"sh/gj6lonq1","slide":1,"text":"Results: Optimization and Convergence","textPreview":"Results: Optimization and Convergence","textChars":37,"textLines":1,"bbox":[40,24,1200,66]}
+{"kind":"textbox","id":"sh/hkfmhs7m","slide":1,"text":"Completed seed-485 runs","textPreview":"Completed seed-485 runs","textChars":23,"textLines":1,"bbox":[48,132,350,30]}
+{"kind":"textbox","id":"sh/6t43id8z","slide":1,"text":"Best validation AUPRC by configuration","textPreview":"Best validation AUPRC by configuration","textChars":38,"textLines":1,"bbox":[465,132,700,30]}
+{"kind":"textbox","id":"sh/twfmd87a","slide":1,"text":"Prevalence baseline: AUPRC ≈ 0.345","textPreview":"Prevalence baseline: AUPRC ≈ 0.345","textChars":34,"textLines":1,"bbox":[520,535,680,28]}
+{"kind":"textbox","id":"sh/qp83ex83","slide":1,"text":"Adam at lr=0.001 shows the strongest validation performance. Adam at lr=0.01 quickly reaches the no-skill baseline.","textPreview":"Adam at lr=0.001 shows the strongest validation performance. Adam at lr=0.01 quickly reaches the no-skill baseline.","textChars":115,"textLines":1,"bbox":[490,590,742,54]}
+{"kind":"chart","id":"ch/ojilg365","slide":1,"name":"","chartType":"bar","bbox":[490,174,742,340]}
+{"kind":"table","id":"tb/i10ny1cn","slide":1,"name":"","rows":10,"cols":5,"preview":"Optimizer | LR | Weighted | Best epoch | Best val AUPRC","bbox":[48,174,420,430]}
+{"kind":"notes","id":"nt/9fpzvh","slide":1,"text":"Preliminary seed-485 results. Three Momentum/SGD configurations remain, followed by repeated-seed analysis."}
+{"kind":"slide","id":"sl/adbtwy","slide":2,"title":"Results: Held-Out Classification Performance","textShapes":6}
+{"kind":"shape","id":"sh/7qdonyhk","slide":2,"bbox":[0,0,1280,112]}
+{"kind":"textbox","id":"sh/8rm5g3yp","slide":2,"text":"Results: Held-Out Classification Performance","textPreview":"Results: Held-Out Classification Performance","textChars":44,"textLines":1,"bbox":[40,24,1200,66]}
+{"kind":"textbox","id":"sh/tsv6p8fa","slide":2,"text":"Test metrics from completed seed-485 runs","textPreview":"Test metrics from completed seed-485 runs","textChars":41,"textLines":1,"bbox":[48,132,800,30]}
+{"kind":"textbox","id":"sh/vuxorixg","slide":2,"text":"Current best completed configuration","textPreview":"Current best completed configuration","textChars":36,"textLines":1,"bbox":[930,170,280,28]}
+{"kind":"textbox","id":"sh/gv65kny1","slide":2,"text":"Adam\nlr = 0.001\nclass-weighted\n\nAUROC  0.694\nAUPRC  0.518\nF1      0.569","textPreview":"Adam | lr = 0.001 | class-weighted |  | AUROC  0.694 | AUPRC  0.518 | F1      0.569","textChars":71,"textLines":7,"bbox":[930,210,280,190]}
+{"kind":"textbox","id":"sh/hgf6tsfm","slide":2,"text":"Class weighting increased sensitivity but reduced specificity. Several weak runs predicted nearly every image as positive.","textPreview":"Class weighting increased sensitivity but reduced specificity. Several weak runs predicted nearly every image as positive.","textChars":122,"textLines":1,"bbox":[900,430,330,90]}
+{"kind":"textbox","id":"sh/axkn69gr","slide":2,"text":"Preliminary: 9/12 seed-485 configurations complete. Final conclusions require the remaining runs and repeated seeds.","textPreview":"Preliminary: 9/12 seed-485 configurations complete. Final conclusions require the remaining runs and repeated seeds.","textChars":116,"textLines":1,"bbox":[80,612,1120,34]}
+{"kind":"table","id":"tb/vm1kr61g","slide":2,"name":"","rows":10,"cols":8,"preview":"Optimizer | LR | Wtd | AUROC | AUPRC | F1 | Sens. | Spec.","bbox":[48,174,830,400]}
+{"kind":"notes","id":"nt/adbtwy","slide":2,"text":"AUPRC is emphasized because the positive class is not the majority. The test set is reported after selecting the best validation-AUPRC checkpoint."}

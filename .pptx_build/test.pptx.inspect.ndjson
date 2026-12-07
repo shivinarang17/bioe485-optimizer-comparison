@@ -1,0 +1,6 @@
+{"kind":"deck","id":"pr/zty0av","name":"Deck"}
+{"kind":"layout","layoutId":"65590402-17e9-4897-9fcb-a1e8847dd5d1","name":"Master","type":"master"}
+{"kind":"layout","layoutId":"5ea25786-8cd4-46da-b144-cafca0f57a7f","name":"Title Slide","type":"title"}
+{"kind":"slide","id":"sl/rr8sfi","slide":1,"title":"Test","textShapes":1}
+{"kind":"textbox","id":"sh/u54fex07","slide":1,"text":"Test","textPreview":"Test","textChars":4,"textLines":1,"bbox":[72,48,1000,70]}
+{"kind":"notes","id":"nt/rr8sfi","slide":1,"text":""}
