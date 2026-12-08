@@ -11,5 +11,5 @@
   "weight_decay": 0.0001,
   "optimizer": "adam",
   "momentum": 0.9,
-  "device": "auto"
+  "device": "mps"
 }
